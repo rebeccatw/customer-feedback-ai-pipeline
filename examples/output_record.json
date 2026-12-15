@@ -3,6 +3,7 @@
   "source": "huggingface",
   "topic": "network_outage",
   "sentiment": "negative",
+  "priority": "high",
   "summary": "Mobile internet connection has been down since this morning.",
   "processed_at": "2026-12-09T16:00:00Z",
   "destination_status": "accepted"
