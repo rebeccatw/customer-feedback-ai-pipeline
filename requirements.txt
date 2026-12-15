@@ -1,0 +1,6 @@
+openai>=1.60.0
+python-dotenv>=1.0.0
+pytest>=8.0.0
+datasets>=5.0.0
+google-api-python-client
+google-auth
