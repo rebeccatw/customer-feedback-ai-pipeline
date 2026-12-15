@@ -59,3 +59,12 @@ Or send records from Hugging Face directly to Google Sheets:
 python -m src.integration --from-hf --hf-limit 1 --hf-shuffle --destination sheets
 ```
 After running, artifacts are written to `evidence/processed_ids.json` and `evidence/run_evidence.jsonl`.
+
+## Optional Streamlit Demo UI
+
+A lightweight local UI (`app.py`) wraps `run_integration(...)` for interactive demos with `mock` or `sheets` destinations and displays recent entries from `evidence/run_evidence.jsonl`.
+
+```bash
+python -m streamlit run app.py
+```
+This UI does not alter the core pipeline contracts, validation rules, or destination logic.
