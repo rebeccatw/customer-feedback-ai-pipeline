@@ -8,6 +8,25 @@ from src.llm_transform import ALLOWED_SENTIMENTS, ALLOWED_TOPICS
 class OutputValidationError(Exception):
     """Raised when LLM output violates the LLM or Output Contract."""
 
+HIGH_PRIORITY_TOPICS = {"network_outage", "contract_cancellation"}
+
+
+def determine_priority(
+    topic: str,
+    sentiment: str,
+    validated_input: Dict[str, Any],
+) -> str:
+    """Deterministically assign 'high' or 'normal' priority based on business rules."""
+    rating = validated_input.get("rating")
+    is_low_rating = (
+        isinstance(rating, (int, float))
+        and not isinstance(rating, bool)
+        and rating <= 2
+    )
+
+    if topic in HIGH_PRIORITY_TOPICS or sentiment == "negative" or is_low_rating:
+        return "high"
+    return "normal"
 
 def validate_and_build_output(
     raw_llm_output: str,
@@ -46,12 +65,18 @@ def validate_and_build_output(
         raise OutputValidationError("LLM 'summary' must be a non-empty string.")
 
     processed_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    priority = determine_priority(
+        topic=topic,
+        sentiment=sentiment,
+        validated_input=validated_input,
+    )
 
     return {
         "feedback_id": validated_input["feedback_id"],
         "source": validated_input["source"],
         "topic": topic,
         "sentiment": sentiment,
+        "priority": priority,
         "summary": summary.strip(),
         "processed_at": processed_at,
     }

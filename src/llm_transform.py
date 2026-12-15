@@ -7,7 +7,13 @@ from openai import OpenAI
 
 load_dotenv()
 
-ALLOWED_TOPICS = ["network_outage", "billing", "contract_cancellation", "raoming_data", "other"]
+ALLOWED_TOPICS = [
+    "network_outage",
+    "billing",
+    "contract_cancellation",
+    "roaming_data",
+    "other",
+]
 ALLOWED_SENTIMENTS = ["positive", "neutral", "negative"]
 
 SYSTEM_PROMPT = """You are a strict telecommunications customer feedback classifier and summarizer.
@@ -15,8 +21,9 @@ Rules:
 - Use ONLY the provided feedback text (and rating if given).
 - Do NOT invent IDs, timestamps, URLs, customer names, prices, or facts not present in the text.
 - Choose exactly one allowed topic and one allowed sentiment.
-- Write a concise summary (1-2 sentences) strictly grounded in the text.
-- If the feedback lacks clear info, use topic="other" and sentiment="neutral".
+- Write a concise summary (1-2 sentences) describing WHAT the customer said, asked, experienced, or praised in plain terms.
+- Do NOT mention or restate the classification labels, topic names, or sentiment words in the summary (for example, never write "This is negative feedback" or "Classified as billing").
+- Only fall back to topic="other" and sentiment="neutral" if the text genuinely lacks clear content or intent; otherwise classify clear praise, questions, or issues accurately.
 """
 
 FEEDBACK_SCHEMA = {

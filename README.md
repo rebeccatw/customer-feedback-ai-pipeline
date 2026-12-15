@@ -1,6 +1,6 @@
-# Project 1 – System Contracts & AI Integration
+# Customer Feedback AI Pipeline
 
-A compact, transparent integration for processing customer feedback with **OpenAI (`gpt-4o-mini`)**, strict system contracts, duplicate protection, a mock destination API, and evidence logging.
+A compact, contract-driven AI integration pipeline that validates customer feedback (from local JSON files or Hugging Face), classifies and summarizes it with **OpenAI (`gpt-4o-mini`)**, enforces strict output contracts and duplicate protection, and delivers structured records to **Google Sheets** (or a mock destination) with full evidence logging.
 
 ## Architecture & Flow
 
@@ -21,6 +21,12 @@ A compact, transparent integration for processing customer feedback with **OpenA
 - `tests/test_integration.py` – Automated test suite (happy path + failure cases)
 - `examples/` – Sample payloads for valid input, invalid input, LLM response, and output record
 - `contracts.md` & `agents.md` – Contract and workflow documentation
+
+## Data Source & License
+
+- **Dataset:** [`akshayjambhulkar/customer-support-telecom-alpaca`](https://huggingface.co/datasets/akshayjambhulkar/customer-support-telecom-alpaca) on Hugging Face
+- **License:** Not specified by the dataset author on Hugging Face (no license tag or `LICENSE` file in the repository; used strictly for local educational/testing purposes).
+- **Usage in Pipeline:** Sampled and normalized via `src/hf_loader.py` when running with `--from-hf`.
 
 ## Setup
 
