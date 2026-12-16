@@ -2,6 +2,30 @@
 
 A compact, contract-driven AI integration pipeline that validates customer feedback (from local JSON files or Hugging Face), classifies and summarizes it with **OpenAI (`gpt-4o-mini`)**, enforces strict output contracts and duplicate protection, and delivers structured records to **Google Sheets** (or a mock destination) with full evidence logging.
 
+## Quick Start
+
+1. **Install dependencies & configure `.env`:**
+   ```bash
+   pip install -r requirements.txt
+   cp .env.example .env
+   ```
+   (Fill in `OPENAI_API_KEY` and, if using Google Sheets, `GOOGLE_SHEETS_CREDENTIALS_FILE` and `GOOGLE_SHEETS_SPREADSHEET_ID`.)
+
+2. **Run a sample record (mock or Google Sheets):**
+   ```bash
+   python -m src.integration --input examples/input_valid.json --destination mock
+   ```
+
+3. **Run the automated test suite:**
+   ```bash
+   pytest -v
+   ```
+
+4. **Launch the optional Streamlit Triage UI:**
+   ```bash
+   python -m streamlit run app.py
+   ```
+
 ## Architecture & Flow
 
 1. **Input Validation (`src/input_validation.py`)**: Validates required fields, data types, and allowed values before any API call is made.

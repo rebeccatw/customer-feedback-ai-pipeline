@@ -25,12 +25,15 @@ See `contracts.md` for full input, LLM, and output contracts, allowed enums, exa
 - `tests/` — Automated tests for happy path and failure cases.
 - `requirements.txt` — Python dependencies.
 - `.env.example` — Required environment variable names (no secrets).
+- `app.py` — Optional Streamlit customer service triage queue and simulation UI wrapping `run_integration(...)`.
+- `evidence/` — Execution logs (`run_evidence.jsonl`) and processed ID registry (`processed_ids.json`).
 
 ## Commands to Run and Test
 - Install dependencies: `pip install -r requirements.txt`
 - Run happy path example (mock): `python -m src.integration --input examples/input_valid.json --destination mock`
 - Run live example (Google Sheets): `python -m src.integration --from-hf --hf-limit 1 --hf-shuffle --destination sheets`
 - Run test suite: `pytest`
+- Run optional Streamlit UI: `python -m streamlit run app.py`
 
 ## Definition of Done
 - Input, LLM, and output contracts documented in `contracts.md`.
@@ -53,6 +56,7 @@ See `contracts.md` for full input, LLM, and output contracts, allowed enums, exa
 - Keep changes focused on the active scope and contracts.
 - Do not change contract field names or allowed enums without updating `contracts.md` and `tests/` together.
 - Do not modify unrelated files outside the repository.
+- Keep `app.py` as a thin UI wrapper around `run_integration(...)`; never duplicate validation, LLM, or destination logic in the UI layer.
 
 ## Out of Scope
 - Autonomous agents or multi-agent loops.
