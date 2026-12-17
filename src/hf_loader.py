@@ -1,4 +1,5 @@
 import hashlib
+import re
 from typing import Any
 
 from datasets import load_dataset
@@ -8,6 +9,16 @@ HF_PARQUET_URL = (
     "https://huggingface.co/datasets/"
     "akshayjambhulkar/customer-support-telecom-alpaca_format/resolve/main/data/train-00000-of-00001.parquet"
 )
+
+
+def _clean_instruction_prefix(text: str) -> str:
+    """Strip Alpaca dataset instruction prefixes from untrusted external input."""
+    return re.sub(
+        r"^Comprehend the input question fully[^\n]*[\n\s]*",
+        "",
+        text.strip(),
+        flags=re.IGNORECASE,
+    ).strip()
 
 
 def _build_feedback_id(text: str, fallback_index: int) -> str:
@@ -20,17 +31,17 @@ def _build_feedback_id(text: str, fallback_index: int) -> str:
 
 def _extract_text(row: dict[str, Any]) -> str:
     """Build a clean feedback text string from the dataset row fields."""
-    instruction = str(row.get("instruction") or "").strip()
+    instruction = _clean_instruction_prefix(str(row.get("instruction") or ""))
     extra_input = str(row.get("input") or "").strip()
-    text_col = str(row.get("text") or "").strip()
+    text_col = _clean_instruction_prefix(str(row.get("text") or ""))
 
     if instruction and extra_input:
         return f"{instruction} - {extra_input}"
+    if extra_input:
+        return extra_input
     if instruction:
         return instruction
-    if text_col:
-        return text_col
-    return extra_input
+    return text_col
 
 
 def load_hf_feedback_records(

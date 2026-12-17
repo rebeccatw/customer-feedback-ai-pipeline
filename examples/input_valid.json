@@ -1,6 +1,6 @@
 {
   "feedback_id": "FB-1001",
-  "source": "huggingface",
+  "source": "web_form",
   "text": "Mobile internet connection has been down since this morning.",
   "rating": 2
 }
