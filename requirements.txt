@@ -1,7 +1,7 @@
-openai>=1.60.0
-python-dotenv>=1.0.0
-pytest>=8.0.0
-datasets>=5.0.0
-google-api-python-client
-google-auth
-streamlit
+openai==3.63.0
+python-dotenv==1.2.4
+pytest==9.2.0
+datasets==5.2.0
+google-api-python-client==2.204.1
+google-auth==2.63.6
+streamlit==1.68.0
